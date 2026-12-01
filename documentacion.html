@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentación Caso Olist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Misma marca que el portfolio. Documentación del Caso 01: una columna de lectura con índice lateral. */
+:root{
+  --surface:#f6f1e7; --raised:#fbf8f1; --border:#e4dccb;
+  --ink:#14213d; --muted:#4a5470;
+  --cobalto:#1f4e9c; --on-cobalto:#f6f1e7;
+  --amarillo:#f4c20d; --on-amarillo:#14213d;
+  --bermellon:#b8321f; --noche:#14213d; --on-noche:#f6f1e7;
+  --ref:#7b8499; color-scheme:light;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{
+  margin:0; background:var(--surface); color:var(--ink);
+  font-family:var(--font-sans); font-size:17px; line-height:1.6;
+}
+.wrap{
+  max-width:1120px; margin-inline:auto;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+}
+a{color:var(--cobalto)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--amarillo); outline-offset:3px; border-radius:6px}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; margin:0; text-wrap:balance}
+p{margin:0}
+p+p{margin-top:14px}
+.label{font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--cobalto)}
+.muted{color:var(--muted)}
+.num{font-weight:700; font-variant-numeric:tabular-nums}
+code{font-family:var(--font-mono); font-size:.88em; background:var(--border); padding:1px 6px; border-radius:6px; overflow-wrap:anywhere}
+
+/* Barra superior */
+.top{display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; padding-block:20px}
+.top .brand{font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--ink); text-decoration:none}
+.back{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:700; font-size:15px}
+.back:hover{background:var(--ink); color:var(--surface)}
+
+/* Encabezado */
+.head{padding-block:24px 48px}
+.head h1{font-size:clamp(36px,5.6vw,60px); line-height:1.05; margin-block:12px 16px; max-width:20em}
+.head .lead{font-size:clamp(18px,2vw,21px); color:var(--muted); max-width:38em}
+.ficha{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:22px; margin-top:32px; padding:26px 30px; background:var(--noche); color:var(--on-noche); border-radius:20px; border-bottom:8px solid var(--bermellon)}
+.ficha b{display:block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--amarillo); margin-bottom:4px}
+.ficha span{font-size:16px}
+
+/* Cuerpo */
+.doc{display:grid; grid-template-columns:230px minmax(0,1fr); gap:56px; padding-bottom:40px}
+.toc{position:sticky; top:20px; align-self:start; padding-top:8px}
+.toc ol{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:2px; counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex; gap:10px; padding:7px 0; color:var(--ink); text-decoration:none; font-size:15px; line-height:1.35; border-bottom:1px solid var(--border)}
+.toc a::before{content:counter(t); font-weight:700; color:var(--cobalto); min-width:18px; font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--cobalto)}
+main{min-width:0; max-width:760px}
+section.part{padding-block:44px 8px; border-top:1px solid var(--border); scroll-margin-top:16px}
+section.part:first-child{border-top:0; padding-top:8px}
+section.part>.label{display:block; margin-bottom:8px}
+section.part>h2{font-size:clamp(28px,3.6vw,38px); line-height:1.12; margin-bottom:18px}
+section.part h3{font-size:clamp(21px,2.4vw,25px); line-height:1.2; margin:34px 0 10px}
+section.part h4{font-size:18px; margin:22px 0 6px}
+ul.clean{margin:12px 0 0; padding-left:1.2em}
+ul.clean li{margin-block:6px}
+ul.clean li::marker{color:var(--cobalto)}
+
+/* Piezas */
+.quote{margin:20px 0; padding:22px 26px; border-left:6px solid var(--amarillo); background:var(--raised); border-radius:0 20px 20px 0; font-family:var(--font-display); font-weight:700; font-size:clamp(19px,2.2vw,23px); line-height:1.35}
+.quote small{display:block; margin-top:10px; font-family:var(--font-sans); font-weight:500; font-size:14px; color:var(--muted)}
+.card{background:var(--raised); border:1px solid var(--border); border-radius:20px; padding:24px 26px; margin-top:20px}
+.card h4{margin-top:0}
+.decide{margin-top:20px; padding:20px 24px; border-radius:20px; background:var(--cobalto); color:var(--on-cobalto)}
+.decide .label{color:var(--amarillo)}
+.decide code{background:transparent; border:1px solid currentColor}
+.decide p{margin-top:6px}
+.note{margin-top:18px; padding:4px 0 4px 18px; border-left:4px solid var(--amarillo); font-size:16px; color:var(--muted)}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:20px}
+.kpi{background:var(--raised); border:1px solid var(--border); border-radius:20px; padding:18px 20px; min-width:0}
+.kpi b{display:block; font-family:var(--font-display); font-size:clamp(26px,3.4vw,34px); line-height:1.05; font-variant-numeric:tabular-nums}
+.kpi span{display:block; margin-top:6px; font-size:14px; color:var(--muted); line-height:1.35}
+.tbl-wrap{overflow-x:auto; margin-top:18px; border:1px solid var(--border); border-radius:16px; background:var(--raised)}
+table{border-collapse:collapse; width:100%; font-size:15.5px}
+table.w{min-width:560px}
+caption{caption-side:top; text-align:left; padding:14px 16px 4px; font-size:14px; color:var(--muted)}
+th,td{padding:11px 16px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top}
+th{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right; font-variant-numeric:tabular-nums}
+td.r{white-space:nowrap}
+.cap{margin-top:18px; font-size:14px; color:var(--muted)}
+.cap+.tbl-wrap{margin-top:8px}
+tr.total td{font-weight:700; background:var(--surface)}
+tr.focus td{font-weight:700}
+.heat{background:color-mix(in srgb, var(--cobalto) calc(var(--p) * 1%), var(--raised))}
+.pill{display:inline-block; padding:3px 12px; border-radius:999px; background:var(--amarillo); color:var(--on-amarillo); font-size:13px; font-weight:700}
+.pill.soft{background:var(--border); color:var(--ink)}
+pre{margin:16px 0 0; padding:20px 22px; background:var(--noche); color:var(--on-noche); border-radius:16px; overflow-x:auto; font-family:var(--font-mono); font-size:14px; line-height:1.55}
+details{margin-top:18px; border:1px solid var(--border); border-radius:16px; background:var(--raised)}
+summary{cursor:pointer; padding:14px 20px; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; min-height:44px; align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; font-size:22px; color:var(--cobalto); line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 20px 20px}
+.swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; margin-top:18px}
+.sw{display:flex; gap:12px; align-items:center; padding:10px 12px; background:var(--raised); border:1px solid var(--border); border-radius:14px; min-width:0}
+.sw i{flex:none; width:40px; height:40px; border-radius:10px; border:1px solid rgba(20,33,61,.25)}
+.sw b{display:block; font-size:14px; line-height:1.25}
+.sw span{display:block; font-size:13px; color:var(--muted); line-height:1.3}
+.steps{counter-reset:s; list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+.steps li{counter-increment:s; display:flex; gap:14px; align-items:flex-start}
+.steps li::before{content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; background:var(--cobalto); color:var(--on-cobalto); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; margin-top:1px}
+.steps li>div{min-width:0}
+.end{margin-top:56px; padding:26px 28px; border-radius:20px; background:var(--cobalto); color:var(--on-cobalto)}
+.end .label{color:var(--amarillo)}
+.end p{font-family:var(--font-display); font-weight:700; font-size:clamp(22px,2.8vw,28px); line-height:1.2; max-width:26em}
+.end .back{margin-top:18px; border-color:var(--on-cobalto); color:var(--on-cobalto)}
+.end .back:hover{background:var(--on-cobalto); color:var(--cobalto)}
+footer{padding-block:36px 56px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; margin-top:48px}
+
+@media (max-width: 900px){
+  .doc{grid-template-columns:minmax(0,1fr); gap:8px}
+  .toc{position:static; padding:20px 22px; background:var(--raised); border:1px solid var(--border); border-radius:20px; margin-bottom:12px}
+  .toc ol{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); column-gap:24px}
+  .ficha{padding:22px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Magalí Sánchez</a>
+    <a class="back" href="index.html#caso-01"><span aria-hidden="true">←</span> Volver al caso</a>
+  </header>
+
+  <div class="head">
+    <div class="label">Caso 01 · Documentación</div>
+    <h1>Cómo analizamos la satisfacción de los clientes de Olist</h1>
+    <p class="lead">El recorrido completo del proyecto final: qué pidió el área de Atención al Cliente, cómo limpiamos los datos, cómo armamos la base en SQL, cómo diseñamos el tablero y qué resultó de cada hipótesis.</p>
+    <div class="ficha">
+      <div><b>Cursada</b><span>Metodologías y técnicas de preparación, análisis y visualización de datos, 2026</span></div>
+      <div><b>Cliente simulado</b><span>Área de Atención al Cliente de Olist</span></div>
+      <div><b>Datos</b><span>Dataset público de Olist (Brasil), 2016–2018, 8 tablas</span></div>
+      <div><b>Mi parte</b><span>Base de datos y carga en SQL, modelo y medidas en Power BI</span></div>
+    </div>
+  </div>
+
+  <div class="doc">
+    <nav class="toc" aria-label="Contenido de la documentación">
+      <div class="label">Contenido</div>
+      <ol>
+        <li><a href="#encargo">El encargo</a></li>
+        <li><a href="#objetivos">Objetivos y preguntas</a></li>
+        <li><a href="#hipotesis">Hipótesis</a></li>
+        <li><a href="#alcance">Alcance y unidad de análisis</a></li>
+        <li><a href="#calidad">Calidad de los datos</a></li>
+        <li><a href="#sql">La base en SQL</a></li>
+        <li><a href="#tablero">Diseño del tablero</a></li>
+        <li><a href="#h1">Hipótesis 1: la evolución</a></li>
+        <li><a href="#h2">Hipótesis 2: las categorías</a></li>
+        <li><a href="#tiempos">Tiempos y comentarios</a></li>
+        <li><a href="#cierre">Respuestas y límites</a></li>
+        <li><a href="#ia">Uso de IA</a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <!-- 1 -->
+      <section class="part" id="encargo">
+        <span class="label">1 · El encargo</span>
+        <h2>Una pregunta de Atención al Cliente</h2>
+        <p>Olist es un marketplace de Brasil. Sus clientes puntúan cada compra de 1 a 5 y a veces dejan un comentario, pero esa información no se analiza de manera sistemática. El área pidió esto:</p>
+        <blockquote class="quote" style="margin-inline:0">“Quiero entender cómo estamos siendo calificados por nuestros clientes. Necesito ver la evolución de las puntuaciones a lo largo del tiempo, entender si hay categorías de productos que generan más quejas que otras, y detectar si hay momentos del año donde la satisfacción baja.”<small>Consigna del cliente, Objetivo 3 del proyecto final</small></blockquote>
+        <p>Olist define sus propios criterios: las puntuaciones de <b>1 y 2</b> son quejas, la de <b>3</b> es neutral y las de <b>4 y 5</b> corresponden a clientes satisfechos. Los usamos tal cual.</p>
+        <div class="decide">
+          <div class="label">Pregunta de investigación</div>
+          <p>¿Cómo evolucionaron los niveles de satisfacción de los clientes de Olist entre 2016 y 2018 y qué tendencias y posibles patrones se observan en función del tiempo y de las categorías de productos?</p>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="part" id="objetivos">
+        <span class="label">2 · Objetivos</span>
+        <h2>Seis preguntas: cuatro del cliente y dos nuestras</h2>
+        <p>Pasamos cada inquietud del área a una pregunta que se puede responder con los datos. Las dos últimas las sumamos nosotras porque aportaban a un análisis futuro.</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>N.º</th><th>Origen</th><th>Pregunta de investigación</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>Cliente</td><td>¿Cómo evolucionaron los niveles generales de satisfacción entre 2016 y 2018? <span class="muted">(“¿Mejoramos como empresa?”)</span></td></tr>
+              <tr><td class="num">2</td><td>Cliente</td><td>¿Cómo varía la satisfacción entre los meses y qué patrones aparecen al comparar períodos equivalentes? <span class="muted">(“¿Hay momentos del año en que baja?”)</span></td></tr>
+              <tr><td class="num">3</td><td>Cliente</td><td>¿Qué diferencias hay en la satisfacción entre las categorías de productos, con foco en las valoraciones negativas?</td></tr>
+              <tr><td class="num">4</td><td>Cliente</td><td>¿Las diferencias entre categorías se mantienen o varían durante el período? <span class="muted">(“¿Hay categorías que consistentemente generan más quejas?”)</span></td></tr>
+              <tr><td class="num">5</td><td>Equipo</td><td>¿Cuánto pasa entre la compra y la solicitud de la reseña, y entre la solicitud y la respuesta?</td></tr>
+              <tr><td class="num">6</td><td>Equipo</td><td>¿Qué proporción de las reseñas trae comentario escrito y cómo se reparte según la puntuación?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="part" id="hipotesis">
+        <span class="label">3 · Hipótesis</span>
+        <h2>Lo que esperábamos encontrar, escrito antes de mirar</h2>
+        <div class="card">
+          <h4>Hipótesis 1 · Evolución temporal</h4>
+          <p>La satisfacción es mayor entre enero y agosto de 2018 que en el mismo período de 2017: más puntuación promedio y menos valoraciones negativas. Nos apoyamos en que la experiencia operativa acumulada podía mejorar la compra.</p>
+          <p class="muted" style="margin-top:10px">Comparamos con 2017 y no con 2016 porque 2016 tiene muy pocas órdenes entregadas, casi todas de octubre.</p>
+        </div>
+        <div class="card">
+          <h4>Hipótesis 2 · Categorías de productos</h4>
+          <p>Las categorías de electrónica y tecnología tienen una proporción mayor de valoraciones negativas que el resto. Para poder medirlo definimos el grupo con diez categorías de Olist:</p>
+          <p style="margin-top:10px"><code>informatica_acessorios</code> <code>pcs</code> <code>pc_gamer</code> <code>tablets_impressao_imagem</code> <code>telefonia</code> <code>telefonia_fixa</code> <code>eletronicos</code> <code>audio</code> <code>consoles_games</code> <code>cine_foto</code></p>
+        </div>
+        <p class="note">Dejamos para el trabajo en Power BI la definición de qué diferencia se considera relevante y de cuántas observaciones hacen falta para comparar. Más adelante está explicado cómo las fijamos.</p>
+      </section>
+
+      <!-- 4 -->
+      <section class="part" id="alcance">
+        <span class="label">4 · Alcance</span>
+        <h2>Qué entra en el análisis y qué no</h2>
+        <ul class="clean">
+          <li><b>Tema.</b> Satisfacción medida por las puntuaciones de las reseñas de órdenes entregadas. Las puntuaciones se agrupan en negativas (1 y 2), neutrales (3) y positivas (4 y 5).</li>
+          <li><b>Tiempo.</b> 2016–2018. La referencia es la <b>fecha de compra</b> (<code>order_purchase_timestamp</code>), no la fecha en que se pidió o se respondió la reseña, para ubicar cada valoración en el momento en que nació la operación.</li>
+          <li><b>Espacio.</b> Toda la operación de Olist en Brasil, sin comparar estados ni regiones.</li>
+          <li><b>Comentarios.</b> Los contamos, pero no analizamos su contenido. Eso queda como material para un estudio cualitativo.</li>
+          <li><b>Alcance del estudio.</b> Descriptivo y comparativo: muestra diferencias, no causas.</li>
+        </ul>
+        <div class="decide">
+          <div class="label">Unidad de análisis</div>
+          <p>Cada <code>review_id</code> es una valoración y se cuenta una sola vez, sin importar a cuántas órdenes esté ligada. La orden (<code>order_id</code>) es el puente hacia la fecha de compra y la categoría.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="part" id="calidad">
+        <span class="label">5 · Calidad de los datos</span>
+        <h2>Antes de calcular, definir qué cuenta como una valoración</h2>
+        <p>La tabla de reseñas tiene <span class="num">99.224</span> registros. Al explorarla aparecieron tres situaciones que cambian los números si no se resuelven. Para cada una dejamos escrito qué encontramos, cuántos registros afecta y qué decidimos.</p>
+
+        <h3>Problema 1. Reseñas de órdenes que no llegaron</h3>
+        <p>Cruzamos las reseñas con las órdenes. <span class="num">96.361</span> (97,11 %) son de órdenes entregadas y <span class="num">2.863</span> (2,89 %) son de órdenes canceladas, no disponibles, en proceso o enviadas sin entregar.</p>
+        <div class="decide"><div class="label">Decisión</div><p>Trabajar solo con órdenes entregadas, para comparar compras completadas. Las demás quedan fuera de la base analítica, pero no se borran de las tablas.</p></div>
+
+        <h3>Problema 2. Un mismo review_id en varias órdenes</h3>
+        <p>Hay <span class="num">698</span> identificadores repetidos que ocupan <span class="num">1.412</span> filas: 682 aparecen dos veces y 16 aparecen tres. Comparamos todas las columnas. Lo único que cambia es el <code>order_id</code>, y las órdenes de cada reseña son del mismo cliente (<code>customer_unique_id</code>).</p>
+        <p>No son duplicados exactos ni puntuaciones contradictorias: es una reseña para varias compras. Si la contáramos en cada orden, una misma puntuación pesaría doble o triple.</p>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Qué categoría tienen las órdenes de cada reseña repetida</caption>
+            <thead><tr><th>Situación</th><th class="r">review_id</th><th class="r">Filas</th></tr></thead>
+            <tbody>
+              <tr><td>Todas las órdenes tienen una única categoría, la misma</td><td class="r">439</td><td class="r">890</td></tr>
+              <tr><td>Varias categorías</td><td class="r">243</td><td class="r">490</td></tr>
+              <tr><td>Una categoría, pero alguna orden sin categoría</td><td class="r">16</td><td class="r">32</td></tr>
+              <tr class="total"><td>Total</td><td class="r">698</td><td class="r">1.412</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="decide"><div class="label">Decisión</div>
+          <p><b>Para el análisis temporal</b>, cada <code>review_id</code> se cuenta una sola vez. Si sus órdenes tienen fechas distintas, va a la fecha de la primera compra. Esto pasó en 7 de los 698 casos; en los otros 691 la fecha es la misma.</p>
+          <p><b>Para el análisis por categoría</b>, se conservan las 439 reseñas con categoría única (890 filas) y se excluyen 259 reseñas (522 filas) cuya categoría no se puede determinar, porque no sabríamos a cuál asignar la puntuación.</p>
+        </div>
+
+        <h3>Problema 3. Una misma orden con varios review_id</h3>
+        <p>Hay <span class="num">381</span> órdenes entregadas con reseñas distintas (378 con dos y 3 con tres), que suman <span class="num">765</span> filas. Es el caso inverso al anterior: acá cada id es una reseña diferente.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Situación</th><th class="r">Órdenes</th><th class="r">Filas</th></tr></thead>
+            <tbody>
+              <tr><td>Una única categoría identificable</td><td class="r">376</td><td class="r">755</td></tr>
+              <tr><td>Productos de distintas categorías</td><td class="r">2</td><td class="r">4</td></tr>
+              <tr><td>Sin categoría identificable</td><td class="r">3</td><td class="r">6</td></tr>
+              <tr class="total"><td>Total</td><td class="r">381</td><td class="r">765</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="decide"><div class="label">Decisión</div><p>Cada id es una valoración independiente. Para categorías se conservan las 755 filas con una sola categoría y se excluyen 10 filas (5 órdenes), porque no hay forma de ligar la puntuación a una categoría. Para el análisis temporal se conservan todas.</p></div>
+
+        <h3>El balance, para las dos bases</h3>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Base para el análisis temporal</caption>
+            <thead><tr><th>Paso</th><th class="r">Registros</th></tr></thead>
+            <tbody>
+              <tr><td>Reseñas originales</td><td class="r">99.224</td></tr>
+              <tr><td>Menos órdenes no entregadas</td><td class="r">−2.863</td></tr>
+              <tr><td>Reseñas de órdenes entregadas</td><td class="r">96.361</td></tr>
+              <tr><td>Menos asociaciones adicionales de review_id repetidos</td><td class="r">−714</td></tr>
+              <tr class="total"><td>Valoraciones independientes</td><td class="r">95.647</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Base para el análisis por categorías</caption>
+            <thead><tr><th>Paso</th><th class="r">Registros</th></tr></thead>
+            <tbody>
+              <tr><td>Reseñas de órdenes entregadas</td><td class="r">96.361</td></tr>
+              <tr><td>Menos reseñas repetidas con categoría ambigua (problema 2)</td><td class="r">−522</td></tr>
+              <tr><td>Menos órdenes con varias reseñas y categoría ambigua (problema 3)</td><td class="r">−10</td></tr>
+              <tr class="total"><td>Filas conservadas</td><td class="r">95.829</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Las exclusiones por categoría se aplican solo a la base de categorías. Ninguna tabla original se modificó: todos los filtros viven en la vista de SQL y en las medidas de Power BI.</p>
+      </section>
+
+      <!-- 6 -->
+      <section class="part" id="sql">
+        <span class="label">6 · La base en SQL</span>
+        <h2>MySQL como cimiento del análisis</h2>
+        <p>Armamos la base en MySQL Workbench a partir del modelo entidad-relación que habíamos dibujado antes. Trabajamos con las ocho tablas originales: <code>customers</code>, <code>sellers</code>, <code>products</code>, <code>geolocation</code>, <code>orders</code>, <code>order_items</code>, <code>order_payments</code> y <code>order_reviews</code>.</p>
+
+        <h3>Decisiones de modelado</h3>
+        <ul class="clean">
+          <li><b>Clave primaria compuesta en las reseñas.</b> <code>order_reviews</code> usa (<code>review_id</code>, <code>order_id</code>). Cada combinación es única, pero cada id puede repetirse por separado. Así la base refleja los problemas 2 y 3 sin perder ningún registro original.</li>
+          <li><b>Geolocalización sin clave.</b> Los prefijos postales se repiten, así que no sirven de clave primaria ni de clave foránea. Conservamos la tabla, pero la geografía no forma parte de los objetivos.</li>
+          <li><b>Codificación <code>utf8mb4</code></b> para los caracteres especiales de los archivos.</li>
+        </ul>
+
+        <h3>Carga de los ocho archivos CSV</h3>
+        <p>Importamos con <code>LOAD DATA LOCAL INFILE</code>. Hubo que ajustar rutas y configuración de MySQL, y tres tratamientos particulares:</p>
+        <ul class="clean">
+          <li><b>Faltantes:</b> en <code>products</code>, <code>orders</code> y <code>order_reviews</code> usamos <code>NULLIF()</code> para que los campos vacíos queden como <code>NULL</code> y no como texto vacío.</li>
+          <li><b>Reseñas:</b> <code>ESCAPED BY ''</code> y <code>LINES TERMINATED BY '\r\n'</code>, para que MySQL leyera bien algunos caracteres y los saltos de línea.</li>
+          <li><b>Coordenadas:</b> la carga de <code>geolocation</code> dio advertencias. Cambiamos <code>geolocation_lat</code> y <code>geolocation_lng</code> de <code>DECIMAL(18,15)</code> a <code>DOUBLE</code> y repetimos la importación, que terminó sin advertencias.</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Comprobación de la carga: <code>COUNT(*)</code> por tabla unidos con <code>UNION ALL</code></caption>
+            <thead><tr><th>Tabla</th><th class="r">Cargados</th><th class="r">Esperados</th></tr></thead>
+            <tbody>
+              <tr><td>customers</td><td class="r">99.441</td><td class="r">99.441</td></tr>
+              <tr><td>sellers</td><td class="r">3.095</td><td class="r">3.095</td></tr>
+              <tr><td>products</td><td class="r">32.951</td><td class="r">32.951</td></tr>
+              <tr><td>geolocation</td><td class="r">1.000.163</td><td class="r">1.000.163</td></tr>
+              <tr><td>orders</td><td class="r">99.441</td><td class="r">99.441</td></tr>
+              <tr><td>order_items</td><td class="r">112.650</td><td class="r">112.650</td></tr>
+              <tr><td>order_payments</td><td class="r">103.886</td><td class="r">103.886</td></tr>
+              <tr><td>order_reviews</td><td class="r">99.224</td><td class="r">99.224</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>La vista <code>vw_satisfaccion</code></h3>
+        <p>Es la base analítica que consume Power BI. Reúne reseñas, órdenes y categorías en una fila por cada combinación de <code>review_id</code> y <code>order_id</code> (la misma granularidad de la clave compuesta) y tiene 14 columnas. Se construye en etapas con dos expresiones de tabla común:</p>
+        <ol class="steps">
+          <li><div><b><code>categoria_por_orden</code>.</b> Une <code>order_items</code> con <code>products</code> y agrupa por orden. Cuenta las categorías distintas y los artículos sin categoría. Solo asigna categoría a la orden si todos sus productos tienen una y es la misma; si no, queda en <code>NULL</code>. Ese <code>NULL</code> no siempre es un dato faltante: también puede ser una orden con productos de categorías distintas que decidimos no asignar.</div></li>
+          <li><div><b><code>base</code>.</b> Une reseñas, órdenes y la categoría anterior, trae las fechas de creación y respuesta de la reseña, crea <code>tiene_comentario</code> (1 o 0) y aplica el filtro <code>WHERE o.order_status = 'delivered'</code>. Lo ubicamos en esta etapa para que todo cálculo posterior parta de órdenes entregadas.</div></li>
+        </ol>
+        <p style="margin-top:16px">Después, un <code>SELECT</code> final suma cuatro marcas de control con funciones ventana. No agrupan ni borran filas: solo señalan cada situación para decidir después.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Marca</th><th>Qué señala</th></tr></thead>
+            <tbody>
+              <tr><td><code>ordenes_por_review</code></td><td>En cuántas órdenes aparece cada reseña (problema 2).</td></tr>
+              <tr><td><code>review_categoria_unica</code></td><td>1 si todas las órdenes de la reseña tienen la misma categoría identificable, 0 si no.</td></tr>
+              <tr><td><code>nro_orden_review</code></td><td>Numera las órdenes de cada reseña de la más antigua a la más reciente. El 1 es la primera compra.</td></tr>
+              <tr><td><code>reviews_por_orden</code></td><td>Cuántas reseñas tiene cada orden (problema 3).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Ver un fragmento simplificado de la vista</summary>
+          <div>
+<pre>-- Fragmento ilustrativo: la vista completa tiene 14 columnas
+SELECT b.*,
+  COUNT(*) OVER (PARTITION BY review_id)            AS ordenes_por_review,
+  ROW_NUMBER() OVER (PARTITION BY review_id
+                     ORDER BY order_purchase_timestamp) AS nro_orden_review,
+  COUNT(*) OVER (PARTITION BY order_id)             AS reviews_por_orden
+  -- review_categoria_unica: CASE WHEN con COUNT, MIN y MAX en ventana
+FROM base b;</pre>
+          </div>
+        </details>
+
+        <h3>Comprobaciones sobre la vista</h3>
+        <p>Con consultas sobre la vista verificamos que cada decisión del EDA se tradujera en los mismos números:</p>
+        <ul class="clean">
+          <li>La vista tiene <span class="num">96.361</span> filas, las de órdenes entregadas.</li>
+          <li>Reseñas repetidas: 439 con categoría única (890 filas) y 259 ambiguas (522 filas), excluidas con <code>WHERE NOT (ordenes_por_review &gt; 1 AND review_categoria_unica = 0)</code>. La base de categorías pasa de 96.361 a <span class="num">95.839</span> filas.</li>
+          <li>Órdenes con varias reseñas: 381, de las que se excluyen 10 filas. La base de categorías queda en <span class="num">95.829</span>.</li>
+          <li>Los problemas 2 y 3 se superponen: una reseña puede estar en varias órdenes y una de esas órdenes puede tener varias reseñas. Por eso hicimos la comprobación en secuencia, primero el problema 2 y después el 3 sobre lo que quedó.</li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section class="part" id="tablero">
+        <span class="label">7 · Diseño del tablero</span>
+        <h2>Una página por pregunta</h2>
+        <p>Antes de construir el tablero lo diseñamos en un mockup con su recorrido de uso. El modelo de Power BI parte de la vista <code>vw_satisfaccion</code>, con una tabla de medidas, un calendario y 19 medidas DAX.</p>
+
+        <h3>Estructura</h3>
+        <ul class="clean">
+          <li><b>Inicio.</b> La pregunta del área, “¿Cómo nos califican nuestros clientes?”, y tres tarjetas, una por sección, con un indicador resumen y un botón. Al pie, el criterio de la base: solo órdenes entregadas y cada <code>review_id</code> una vez.</li>
+          <li><b>¿Mejoramos?</b> Objetivos 1 y 2 e hipótesis 1. Filtros de año y mes, cuatro KPI, evolución mensual, distribución por año y la comparación de enero a agosto.</li>
+          <li><b>Categorías.</b> Objetivos 3 y 4 e hipótesis 2. Ranking de categorías, comparación entre grupos y matriz por semestre.</li>
+          <li><b>Reseñas.</b> Objetivos 5 y 6. Tiempos de respuesta y comentarios según la puntuación.</li>
+        </ul>
+        <p style="margin-top:14px">Un menú superior (Inicio, ¿Mejoramos?, Categorías y Reseñas) está en todas las páginas y resalta dónde estás.</p>
+
+        <h3>Recorrido de quien lo usa</h3>
+        <ol class="steps">
+          <li><div>Entra por el inicio y ve las tres preguntas con un indicador cada una.</div></li>
+          <li><div>Elige la pregunta que le interesa con un clic en su tarjeta.</div></li>
+          <li><div>En <b>¿Mejoramos?</b> sigue la evolución mensual para ver los meses con caídas y mira la comparación de enero a agosto, que confirma o rechaza la hipótesis 1.</div></li>
+          <li><div>En <b>Categorías</b> identifica cuáles generan más quejas, compara tecnología con el resto y revisa en la matriz si la diferencia se repite en cada semestre.</div></li>
+          <li><div>En <b>Reseñas</b> mira cuánto tardan en responder y quiénes comentan.</div></li>
+          <li><div>Con el menú pasa a cualquier sección en cualquier momento.</div></li>
+        </ol>
+
+        <h3>Qué gráfico para cada variable</h3>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>Qué mostramos</th><th>Gráfico</th><th>Por qué</th></tr></thead>
+            <tbody>
+              <tr><td>Puntuación promedio y % de negativas por mes</td><td>Dos líneas separadas</td><td>Son series de tiempo y interesa la tendencia. Van separadas porque tienen escalas distintas, y un doble eje hace parecer que se cruzan sin relación entre ellas.</td></tr>
+              <tr><td>Distribución de valoraciones por año</td><td>Barras 100 % apiladas</td><td>Muestran la proporción de cada nivel y se comparan aunque la cantidad de reseñas sea distinta. Se leen mejor que varias tortas.</td></tr>
+              <tr><td>Enero–agosto 2017 vs. 2018</td><td>Dos columnas con variación con signo</td><td>Es una comparación entre dos valores y se tiene que leer de un vistazo.</td></tr>
+              <tr><td>% de negativas por categoría</td><td>Barras horizontales ordenadas</td><td>Muchas categorías con nombres largos. El orden muestra cuáles generan más quejas.</td></tr>
+              <tr><td>Categoría por semestre</td><td>Matriz de un solo color</td><td>Cruza dos variables y deja ver si una categoría se mantiene alta. Más intenso significa más quejas.</td></tr>
+              <tr><td>Días hasta la respuesta</td><td>Columnas por rango de días</td><td>Muestra la distribución sin perder los casos extremos.</td></tr>
+              <tr><td>% con comentario según puntuación</td><td>Columnas de 1 a 5</td><td>Respetan el orden natural de la puntuación.</td></tr>
+              <tr><td>Estado general</td><td>Tarjetas KPI</td><td>Dan el panorama antes de entrar al detalle.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Color y accesibilidad</h3>
+        <p>La paleta parte de los colores de marca de Olist. El azul representa la satisfacción y el naranja se reserva para los dos focos de las hipótesis: las valoraciones negativas y el grupo de electrónica y tecnología. Todo lo demás va en gris, así el acento destaca solo donde importa.</p>
+        <div class="swatches" role="list">
+          <div class="sw" role="listitem"><i style="background:#001647"></i><div><b>#001647</b><span>Títulos, textos y barra superior</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#0150EE"></i><div><b>#0150EE</b><span>Principal: promedio, positivas, 2018</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#F09F2A"></i><div><b>#F09F2A</b><span>Acento: negativas y tecnología</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#9AA3B2"></i><div><b>#9AA3B2</b><span>Resto de categorías y 2017</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#DDE1E8"></i><div><b>#DDE1E8</b><span>Neutrales, bordes y ejes</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#5B6475"></i><div><b>#5B6475</b><span>Subtítulos, notas y etiquetas</span></div></div>
+          <div class="sw" role="listitem"><i style="background:#F7F8FB"></i><div><b>#F7F8FB</b><span>Fondo de todas las páginas</span></div></div>
+        </div>
+        <ul class="clean">
+          <li><b>Naranja y azul en lugar de rojo y verde.</b> El rojo y el verde tienen un contraste de 1,5 a 1 entre sí y, en escala de grises o con daltonismo, se ven iguales. El azul y el naranja se distinguen en los dos casos.</li>
+          <li><b>Textos en azul oscuro, no en negro.</b> Mantienen 16,4 a 1 de contraste con el fondo, muy por encima del 4,5 a 1 recomendado. El fondo es un gris muy claro y no blanco puro, que cansa la vista.</li>
+          <li><b>El naranja solo como relleno.</b> Su contraste con el fondo es de 2 a 1, menor que el 3 a 1 recomendado para texto. Las etiquetas de las barras naranjas van en azul oscuro.</li>
+          <li><b>Variaciones con signo (▲ ▼ y + −)</b> además de color, para que la lectura no dependa solo de él.</li>
+          <li><b>Tipografía:</b> Segoe UI, la de Power BI, en cuatro niveles. Títulos de página en 24 pt Bold, títulos de gráficos en 14 pt Semibold, notas en 11–12 pt y etiquetas de ejes en 10 pt. No usamos el peso Light porque se lee mal en tamaños chicos.</li>
+        </ul>
+
+        <h3>Por qué quedó así</h3>
+        <ul class="clean">
+          <li><b>Una pregunta por página:</b> las dos hipótesis quedan separadas, como en el protocolo, y cada página tiene pocos gráficos.</li>
+          <li><b>Página de inicio:</b> quien usa el tablero no tiene que conocer la estructura del análisis. Elige por la pregunta que le importa.</li>
+          <li><b>Objetivos 5 y 6 con página propia:</b> son aportes nuestros y tienen el mismo espacio que los del cliente.</li>
+          <li><b>KPI arriba y detalle abajo:</b> se lee de arriba hacia abajo, así que el estado general aparece primero.</li>
+        </ul>
+      </section>
+
+      <!-- 8 -->
+      <section class="part" id="h1">
+        <span class="label">8 · Hipótesis 1</span>
+        <h2>¿Mejoró la satisfacción? No, empeoró</h2>
+        <p>Comparamos enero–agosto de 2017 con enero–agosto de 2018 para tener los mismos meses en los dos lados. Usamos la vista de SQL con órdenes entregadas y cada reseña una vez (<code>nro_orden_review = 1</code>), sin filtrar por categoría porque la hipótesis es sobre la satisfacción general. 2016 quedó afuera por su cobertura mínima.</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>Indicador</th><th class="r">Ene–ago 2017</th><th class="r">Ene–ago 2018</th><th class="r">Variación</th></tr></thead>
+            <tbody>
+              <tr><td>Valoraciones</td><td class="r">21.762</td><td class="r">52.392</td><td class="r">—</td></tr>
+              <tr><td>Puntuación promedio</td><td class="r">4,23</td><td class="r">4,14</td><td class="r">−0,09</td></tr>
+              <tr class="focus"><td>Valoraciones negativas (1–2)</td><td class="r">10,6 %</td><td class="r">13,3 %</td><td class="r">+2,8 p.p.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Que haya más reseñas en 2018 no es una mejora: mide volumen, no lo que opinan los clientes.</p>
+
+        <h3>Significancia estadística</h3>
+        <p>Hicimos dos pruebas independientes, con 95 % de confianza (α = 0,05).</p>
+        <ul class="clean">
+          <li><b>Proporción de negativas:</b> prueba Z de dos proporciones, con la proporción combinada para el error estándar. <span class="num">Z = 10,34</span>, mayor que el valor crítico 1,96.</li>
+          <li><b>Puntuación promedio:</b> prueba t de Welch, que no exige igualdad de varianzas entre los dos años. <span class="num">t = −9,21</span>, en valor absoluto mayor que 1,96.</li>
+        </ul>
+        <p style="margin-top:14px">Las dos diferencias son estadísticamente significativas, pero en la dirección contraria a la esperada.</p>
+
+        <h3>Importancia práctica</h3>
+        <p>Con tantos datos, hasta una diferencia chica sale significativa. Por eso fijamos un criterio para todo el proyecto: una diferencia importa cuando alcanza al menos el <b>10 % del valor de referencia de 2017</b>. Es un criterio metodológico nuestro, no una regla universal.</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>Indicador</th><th class="r">Referencia 2017</th><th class="r">Mínimo relevante</th><th class="r">Observado</th><th>¿Importa?</th></tr></thead>
+            <tbody>
+              <tr class="focus"><td>% de negativas</td><td class="r">10,6 %</td><td class="r">1,1 p.p.</td><td class="r">+2,8 p.p.</td><td><span class="pill">Sí</span></td></tr>
+              <tr><td>Puntuación promedio</td><td class="r">4,23</td><td class="r">0,42</td><td class="r">−0,09</td><td><span class="pill soft">No</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="decide"><div class="label">Resultado</div><p>Se rechaza la expectativa de mejora. Los dos indicadores empeoraron y son significativos, pero solo el aumento de las valoraciones negativas tiene importancia práctica. Es el cambio que más pesa.</p></div>
+
+        <h3>En el tablero</h3>
+        <ul class="clean">
+          <li>Cuatro KPI: valoraciones, promedio, % de negativas y % de positivas. Para el período comparado, 74.154 valoraciones, promedio 4,17, 12,5 % de negativas y 79,3 % de positivas.</li>
+          <li>Dos líneas mensuales, de enero de 2017 a agosto de 2018, que muestran la caída de febrero y marzo de 2018 y su recuperación posterior.</li>
+          <li>Una columna comparativa con la tarjeta <b>▲ +2,8 p.p.</b>. El promedio (<b>▼ −0,09 puntos</b>) se consulta en un tooltip, para no recargar la página con el indicador de menor peso.</li>
+        </ul>
+        <p class="cap">Distribución por año completo. Es solo descriptiva: no usa el mismo recorte que la prueba.</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>Año</th><th class="r">Negativas</th><th class="r">Neutrales</th><th class="r">Positivas</th></tr></thead>
+            <tbody>
+              <tr><td>2016</td><td class="r">16,73 %</td><td class="r">7,98 %</td><td class="r">75,29 %</td></tr>
+              <tr><td>2017</td><td class="r">12,08 %</td><td class="r">8,49 %</td><td class="r">79,43 %</td></tr>
+              <tr><td>2018</td><td class="r">13,33 %</td><td class="r">8,05 %</td><td class="r">78,62 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">No hay que confundir cifras: el 12,08 % de negativas de 2017 es de todo el año; el 10,6 % de la hipótesis es solo de enero a agosto. Y 2016 y 2018 tienen cobertura incompleta, así que los tres años no son comparables entre sí.</p>
+      </section>
+
+      <!-- 9 -->
+      <section class="part" id="h2">
+        <span class="label">9 · Hipótesis 2</span>
+        <h2>¿Electrónica y tecnología genera más quejas? Sí, con matices</h2>
+        <p>El indicador principal es el porcentaje de valoraciones negativas, porque permite comparar categorías con cantidades muy distintas de reseñas. El promedio quedó como indicador complementario. El análisis tuvo cuatro momentos.</p>
+
+        <h3>Preparación en Power BI</h3>
+        <p>Desde la vista de SQL usamos tres columnas ya calculadas: <code>nro_orden_review</code>, <code>review_categoria_unica</code> y <code>categoria_orden</code>. En Power BI sumamos:</p>
+        <ul class="clean">
+          <li><code>grupo_categoria</code>, que dice si una categoría es de electrónica y tecnología o del resto.</li>
+          <li>Una columna calculada <code>Nivel satisfacción</code> (negativa: 1–2, neutral: 3, positiva: 4–5).</li>
+          <li>Medidas DAX generales (<code>Valoraciones</code>, <code>Valoraciones negativas</code>, <code>% Negativas</code>) y otras específicas para categorías, que también exigen categoría única. Así el numerador y el denominador del porcentaje usan el mismo criterio de depuración.</li>
+        </ul>
+        <div class="decide"><div class="label">Los nulos de categoría</div><p>En Power BI aparecieron <span class="num">2.115</span> registros sin categoría. No eran un error de importación: son consecuencia de la regla de SQL que no asigna categoría a órdenes ambiguas. En vez de borrarlos, quitamos el filtro de Power Query y los dejamos fuera con las medidas, porque sirven para los análisis generales de satisfacción.</p></div>
+
+        <h3>Primer momento: explorar</h3>
+        <p>Algunas categorías tienen miles de reseñas y otras muy pocas, y una categoría chica puede mostrar un porcentaje de negativas altísimo por apenas unas reseñas. Hacía falta un mínimo de observaciones.</p>
+
+        <h3>El mínimo de 200 valoraciones</h3>
+        <p>Con una proporción general de negativas cercana al 13 %, calculamos el margen de error aproximado al 95 % de confianza:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Valoraciones por categoría</th><th class="r">Margen de error</th></tr></thead>
+            <tbody>
+              <tr><td>100</td><td class="r">±6,5 p.p.</td></tr>
+              <tr class="focus"><td>200</td><td class="r">±4,6 p.p.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">Fijamos <b>200</b>. Con ese corte, <span class="num">42 de las 73</span> categorías entran y reúnen el <span class="num">97,7 %</span> de las valoraciones: dejamos afuera las categorías muy chicas y conservamos casi toda la información. Primero lo armamos como un parámetro modificable y después lo fijamos en una medida DAX. Si una categoría no llega al mínimo, la medida devuelve vacío y no aparece en el ranking.</p>
+        <p class="note">El mínimo sirve para comparar categorías individuales. No es una prueba de significancia por sí mismo.</p>
+
+        <h3>Segundo momento: el ranking</h3>
+        <p>De las diez categorías de tecnología, seis llegan al mínimo. Las otras cuatro (<code>pcs</code>, <code>pc_gamer</code>, <code>tablets_impressao_imagem</code> y <code>cine_foto</code>) no aparecen en el ranking individual. Las diez categorías con más quejas son:</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th class="r">#</th><th>Categoría</th><th>Grupo</th><th class="r">% negativas</th></tr></thead>
+            <tbody>
+              <tr><td class="r">1</td><td>moveis_escritorio</td><td>Resto</td><td class="r">21,6 %</td></tr>
+              <tr class="focus"><td class="r">2</td><td>audio</td><td>Tecnología</td><td class="r">21,2 %</td></tr>
+              <tr class="focus"><td class="r">3</td><td>telefonia_fixa</td><td>Tecnología</td><td class="r">16,9 %</td></tr>
+              <tr><td class="r">4</td><td>casa_conforto</td><td>Resto</td><td class="r">16,6 %</td></tr>
+              <tr><td class="r">5</td><td>cama_mesa_banho</td><td>Resto</td><td class="r">15,5 %</td></tr>
+              <tr><td class="r">6</td><td>moveis_decoracao</td><td>Resto</td><td class="r">14,3 %</td></tr>
+              <tr class="focus"><td class="r">7</td><td>informatica_acessorios</td><td>Tecnología</td><td class="r">14,3 %</td></tr>
+              <tr><td class="r">8</td><td>casa_construcao</td><td>Resto</td><td class="r">14,2 %</td></tr>
+              <tr class="focus"><td class="r">9</td><td>telefonia</td><td>Tecnología</td><td class="r">13,9 %</td></tr>
+              <tr><td class="r">10</td><td>climatizacao</td><td>Resto</td><td class="r">13,6 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">Cuatro de las diez son de tecnología y seis son del resto. Dentro del propio grupo tecnológico hay mucha distancia: audio tiene 21,2 % y consoles_games, 10,7 %. Las quejas no se concentran solo en tecnología: hay muebles, hogar y construcción con porcentajes altos. Este ranking no alcanza para contrastar la hipótesis, porque ella compara el grupo completo con el resto.</p>
+
+        <h3>Tercer momento: los dos grupos</h3>
+        <p>Acá reunimos las diez categorías de tecnología, incluso las cuatro que no llegaban al mínimo individual: agrupadas ya tienen observaciones de sobra.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th class="r">Electrónica y tecnología</th><th class="r">Resto</th></tr></thead>
+            <tbody>
+              <tr><td>Valoraciones</td><td class="r">14.785</td><td class="r">78.530</td></tr>
+              <tr><td>Valoraciones negativas</td><td class="r">2.042</td><td class="r">9.606</td></tr>
+              <tr class="focus"><td>% de negativas</td><td class="r">13,8 %</td><td class="r">12,2 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">La diferencia es de unos <span class="num">1,6</span> puntos porcentuales, la dirección que esperábamos. Hay que ver si es significativa y si importa.</p>
+
+        <h3>Significancia e importancia práctica</h3>
+        <ul class="clean">
+          <li><b>Significancia.</b> Con la medida <code>Significancia H2</code> calculamos el error estándar de la diferencia entre las dos proporciones y lo multiplicamos por 1,96. La diferencia observada supera ese margen al 95 %.</li>
+          <li><b>Importancia práctica.</b> Aplicamos el mismo criterio que en la hipótesis 1, del 10 % del valor de referencia. El 10 % del 12,2 % del resto es 1,2 p.p. Observamos 1,6 p.p., así que lo supera.</li>
+        </ul>
+        <div class="decide"><div class="label">Resultado</div><p>Los resultados respaldan la hipótesis 2: electrónica y tecnología tiene más valoraciones negativas que el resto, con significancia e importancia práctica. Es una diferencia entre grupos, no una causa: pertenecer a esa categoría no explica por sí solo la insatisfacción.</p></div>
+
+        <h3>Cuarto momento: la matriz por semestre</h3>
+        <p>Para ver si las diferencias se sostienen en el tiempo creamos la columna <code>Semestre</code> en el calendario (S1: enero a junio, S2: julio a diciembre) y armamos una matriz de categorías por semestre. Es un análisis descriptivo complementario, no una prueba nueva de la hipótesis.</p>
+        <details>
+          <summary>Dos problemas que aparecieron al construirla</summary>
+          <div>
+            <h4>El mínimo de 200 dejaba celdas vacías</h4>
+            <p>Si se exigía el mínimo semestre por semestre, muchas categorías perdían celdas. Creamos la medida <code>% Negativas matriz</code>: comprueba si la categoría llega a 200 valoraciones en todo 2017–2018 y, si llega, calcula el porcentaje del semestre que se muestra. El mínimo decide qué categorías aparecen, sin exigirlo en cada semestre.</p>
+            <h4>Los totales no coincidían con el gráfico de barras</h4>
+            <p>La primera versión usaba la medida general <code>% Negativas</code>, que no aplicaba el control de categoría única, y el ranking usaba la de categorías. Corregimos la matriz para que use las mismas dos medidas de categorías que el ranking y comprobamos en Power BI que los totales coincidieran, salvo por el redondeo.</p>
+          </div>
+        </details>
+        <p class="cap">% de valoraciones negativas por semestre. Más intenso significa más quejas. 2018-S2 incluye solo julio y agosto.</p>
+        <div class="tbl-wrap">
+          <table class="w">
+            <thead><tr><th>Categoría</th><th class="r">2017-S1</th><th class="r">2017-S2</th><th class="r">2018-S1</th><th class="r">2018-S2*</th></tr></thead>
+            <tbody>
+              <tr><td>audio</td><td class="r heat" style="--p:25">20,37 %</td><td class="r heat" style="--p:27">21,57 %</td><td class="r heat" style="--p:34">25,55 %</td><td class="r heat" style="--p:4">9,09 %</td></tr>
+              <tr><td>moveis_escritorio</td><td class="r heat" style="--p:23">19,35 %</td><td class="r heat" style="--p:27">21,69 %</td><td class="r heat" style="--p:29">22,60 %</td><td class="r heat" style="--p:20">18,07 %</td></tr>
+              <tr><td>telefonia_fixa</td><td class="r heat" style="--p:14">14,67 %</td><td class="r heat" style="--p:9">11,90 %</td><td class="r heat" style="--p:31">23,88 %</td><td class="r heat" style="--p:18">16,67 %</td></tr>
+              <tr><td>casa_conforto</td><td class="r heat" style="--p:24">20,29 %</td><td class="r heat" style="--p:17">16,42 %</td><td class="r heat" style="--p:19">17,53 %</td><td class="r heat" style="--p:2">8,11 %</td></tr>
+              <tr><td>cama_mesa_banho</td><td class="r heat" style="--p:10">12,34 %</td><td class="r heat" style="--p:17">15,97 %</td><td class="r heat" style="--p:19">17,35 %</td><td class="r heat" style="--p:8">11,24 %</td></tr>
+              <tr><td>moveis_decoracao</td><td class="r heat" style="--p:13">14,10 %</td><td class="r heat" style="--p:16">15,46 %</td><td class="r heat" style="--p:16">15,45 %</td><td class="r heat" style="--p:1">7,28 %</td></tr>
+              <tr><td>informatica_acessorios</td><td class="r heat" style="--p:11">12,88 %</td><td class="r heat" style="--p:9">11,83 %</td><td class="r heat" style="--p:19">17,09 %</td><td class="r heat" style="--p:4">9,26 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">El primer semestre de 2018 es el que más se destaca: telefonia_fixa sube de 11,90 % a 23,88 % (casi 12 puntos), informatica_acessorios de 11,83 % a 17,09 % y audio de 21,57 % a 25,55 %. No pasa en todas: casa_construcao baja de 19,05 % a 13,75 % entre los dos semestres de 2017 y vuelve a 15,77 % en 2018-S1. Los descensos de 2018-S2 hay que leerlos con cautela, porque son solo dos meses.</p>
+        <p class="note">Una categoría puede llegar a 200 reseñas en el período completo y tener pocas en un semestre, y entonces su porcentaje es menos estable. No hicimos pruebas para cada comparación semestral, así que no decimos que cada variación sea significativa. En 2016 hay muy pocas observaciones y no se sacan conclusiones de ese año.</p>
+      </section>
+
+      <!-- 10 -->
+      <section class="part" id="tiempos">
+        <span class="label">10 · Objetivos del equipo</span>
+        <h2>Cuánto tardan en responder y quiénes comentan</h2>
+
+        <h3>Tiempos</h3>
+        <div class="kpis">
+          <div class="kpi"><b>10,5 días</b><span>mediana entre la compra y la solicitud de la reseña</span></div>
+          <div class="kpi"><b>1,7 días</b><span>mediana entre la solicitud y la respuesta</span></div>
+        </div>
+        <p style="margin-top:16px">La mayor cantidad de reseñas se responde al día siguiente de la solicitud (unas 30,4 mil), seguida de las respondidas el mismo día (22,8 mil). Después la frecuencia baja de a poco. La solicitud llega unos diez días después de la compra, pero quien responde lo hace rápido.</p>
+
+        <h3>Comentarios escritos</h3>
+        <p>De las <span class="num">95.647</span> reseñas, <span class="num">38.844</span> (40,6 %) traen comentario. Cuanto más baja la puntuación, más comentan:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Puntuación</th><th class="r">Con comentario</th></tr></thead>
+            <tbody>
+              <tr><td>1 estrella</td><td class="r">77,5 %</td></tr>
+              <tr><td>2 estrellas</td><td class="r">67,8 %</td></tr>
+              <tr><td>3 estrellas</td><td class="r">43,4 %</td></tr>
+              <tr><td>4 estrellas</td><td class="r">31,2 %</td></tr>
+              <tr><td>5 estrellas</td><td class="r">35,9 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px">Más de tres cuartas partes de las reseñas de una estrella explican su puntuación con texto, contra un tercio de las de cuatro y cinco. Los comentarios son material valioso para un análisis cualitativo futuro, pero no representan por igual a todos los niveles de satisfacción.</p>
+      </section>
+
+      <!-- 11 -->
+      <section class="part" id="cierre">
+        <span class="label">11 · Respuestas y límites</span>
+        <h2>Lo que le contestamos al área</h2>
+        <div class="card">
+          <h4>¿Mejoramos como empresa?</h4>
+          <p>No encontramos una mejora. Entre enero–agosto de 2017 y enero–agosto de 2018 bajó el promedio (de 4,23 a 4,14) y subió la proporción de negativas (de 10,6 % a 13,3 %). Esto describe la satisfacción medida en las reseñas, no el desempeño de la empresa en otras dimensiones.</p>
+        </div>
+        <div class="card">
+          <h4>¿Hay momentos del año en que baja?</h4>
+          <p>Sí, hay momentos puntuales: febrero y marzo de 2018 y noviembre de 2017 se ven más deteriorados. Pero con esta serie no podemos afirmar un patrón estacional que se repita. Para eso harían falta varios años completos.</p>
+        </div>
+        <div class="card">
+          <h4>¿Hay categorías que generan más quejas?</h4>
+          <p>Sí. En conjunto, electrónica y tecnología tiene más negativas que el resto (13,8 % contra 12,2 %), pero el ranking muestra grandes diferencias dentro de cada grupo. Muebles de oficina y audio encabezan la lista.</p>
+        </div>
+        <div class="card">
+          <h4>¿Se mantienen en el tiempo?</h4>
+          <p>Algunas sí y otras no. moveis_escritorio sostiene porcentajes altos en casi todos los semestres. telefonia_fixa y audio tienen saltos en 2018-S1. Son variaciones descriptivas, sin una prueba por semestre.</p>
+        </div>
+
+        <h3>Límites</h3>
+        <ul class="clean">
+          <li>El estudio es descriptivo y comparativo. Muestra diferencias, no sus causas.</li>
+          <li>Solo están quienes dejaron una reseña. No representan a todos los compradores.</li>
+          <li>Se analizan órdenes entregadas y valoraciones con categoría identificable en el análisis por categoría.</li>
+          <li>2016 tiene muy pocos datos y 2018-S2 es un semestre incompleto (julio y agosto).</li>
+          <li>Los comentarios se cuantificaron, pero no se leyeron para analizarlos.</li>
+          <li>El umbral del 10 % para la importancia práctica es un criterio del proyecto, no una regla estadística universal.</li>
+        </ul>
+      </section>
+
+      <!-- 12 -->
+      <section class="part" id="ia">
+        <span class="label">12 · Uso de IA</span>
+        <h2>Dónde usamos inteligencia artificial</h2>
+        <p>Usamos herramientas de IA generativa como apoyo en tareas puntuales: para detectar y corregir errores de código, para recibir sugerencias sobre cómo armar y personalizar visualizaciones, y para revisar y mejorar la redacción de algunos apartados del informe.</p>
+        <p>Las decisiones metodológicas, la elección de variables, el análisis, la interpretación de los resultados y las conclusiones fueron nuestras. La IA acompañó y no reemplazó el criterio analítico.</p>
+      </section>
+
+      <div class="end">
+        <div class="label">Lo que me llevo</div>
+        <p>Antes de calcular un promedio, definí qué cuenta como una valoración.</p>
+        <a class="back" href="index.html#caso-01"><span aria-hidden="true">←</span> Volver al caso</a>
+      </div>
+    </main>
+  </div>
+
+  <footer>Magalí Sánchez · Portfolio de datos · Documentación del Caso 01. Fuente de todas las cifras: informe del proyecto final, Olist 2016–2018.</footer>
+</div>
+</body>
+</html>

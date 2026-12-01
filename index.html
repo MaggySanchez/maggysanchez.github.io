@@ -1,0 +1,400 @@
+<title>Portfolio Magalí Sánchez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Concepto: fachadas de La Boca. Un portfolio de una sola columna que arranca por el caso y deja la foto y el dashboard como espacios a completar. */
+:root{
+  --surface:#f6f1e7; --raised:#fbf8f1; --border:#e4dccb;
+  --ink:#14213d; --muted:#4a5470;
+  --cobalto:#1f4e9c; --on-cobalto:#f6f1e7;
+  --amarillo:#f4c20d; --on-amarillo:#14213d;
+  --bermellon:#b8321f; --noche:#14213d; --on-noche:#f6f1e7;
+  --ref:#7b8499; color-scheme:light;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--surface); color:var(--ink);
+  font-family:var(--font-sans); font-size:17px; line-height:1.55;
+  padding-block:0;
+}
+.wrap{
+  max-width:1080px; margin-inline:auto;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+}
+a{color:var(--cobalto)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amarillo); outline-offset:3px; border-radius:6px}
+h1,h2,h3{font-family:var(--font-display); font-weight:700; margin:0; text-wrap:balance}
+p{margin:0}
+.label{
+  font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cobalto);
+}
+.muted{color:var(--muted)}
+
+/* Barra superior */
+.top{display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; padding-block:20px}
+.top .brand{font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--ink); text-decoration:none}
+.top nav{display:flex; gap:22px; flex-wrap:wrap}
+.top nav a{color:var(--ink); text-decoration:none; font-weight:500; font-size:15px; border-bottom:2px solid transparent; padding-block:2px}
+.top nav a:hover{border-bottom-color:var(--amarillo)}
+
+/* Portada */
+.hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:56px; align-items:center; padding-block:40px 72px}
+.hero h1{font-size:clamp(46px,7.4vw,84px); line-height:1.02; margin-block:14px 18px}
+.hero .lead{font-size:clamp(18px,2.1vw,22px); line-height:1.5; color:var(--muted); max-width:34em}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.chip{padding:7px 16px; border-radius:999px; background:var(--amarillo); color:var(--on-amarillo); font-weight:700; font-size:15px}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+.btn{display:inline-block; padding:13px 24px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; min-height:44px}
+.btn.primary{background:var(--cobalto); color:var(--on-cobalto)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{border:2px solid var(--ink); color:var(--ink)}
+.btn.ghost:hover{background:var(--ink); color:var(--surface)}
+.btn.yellow{background:var(--amarillo); color:var(--on-amarillo)}
+.btn.yellow:hover{filter:brightness(1.06)}
+.case-card .actions{margin-top:24px}
+.pending{border:2px dashed var(--ref); color:var(--muted); font-weight:500}
+
+.facades{position:relative; margin-bottom:28px}
+.facades svg{display:block; width:100%; height:auto}
+.photo{
+  position:absolute; left:-32px; bottom:-32px; width:150px; height:150px; border-radius:50%;
+  border:4px solid var(--cobalto); background:var(--border); color:var(--muted);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:14px; font-weight:700; line-height:1.3; box-shadow:0 0 0 6px var(--surface);
+  object-fit:cover; object-position:50% 20%;
+}
+.f-cobalto{fill:var(--cobalto)} .f-amarillo{fill:var(--amarillo)} .f-bermellon{fill:var(--bermellon)}
+.f-noche{fill:var(--noche)} .f-tint{fill:var(--border)} .f-ground{fill:var(--surface)} .f-win{fill:var(--cobalto)}
+
+/* Secciones */
+section{padding-block:64px; border-top:1px solid var(--border)}
+.sec-head{display:flex; flex-direction:column; gap:10px; margin-bottom:32px; max-width:46em}
+.sec-head h2{font-size:clamp(30px,4.2vw,44px); line-height:1.1}
+.sec-head p{color:var(--muted); font-size:18px}
+
+.about{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px}
+.about p+p{margin-top:16px}
+.facts{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none}
+.facts li{display:flex; flex-direction:column; gap:2px; padding-block:14px; border-bottom:1px solid var(--border)}
+.facts li:first-child{border-top:1px solid var(--border)}
+.facts b{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+
+/* Caso */
+.case-card{background:var(--noche); color:var(--on-noche); border-radius:20px; padding:36px; border-bottom:8px solid var(--bermellon)}
+.case-card .label{color:var(--amarillo)}
+.case-card h3{font-size:clamp(28px,3.6vw,40px); line-height:1.1; margin-block:10px 14px}
+.case-card p{color:var(--on-noche); opacity:.9; max-width:40em}
+.meta{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; margin-top:28px; padding-top:24px; border-top:1px solid rgba(246,241,231,.25)}
+.meta b{display:block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--amarillo); margin-bottom:4px}
+.meta span{font-size:16px}
+
+.sub{margin-top:56px}
+.sub>h3{font-size:clamp(24px,3vw,30px); margin-bottom:8px}
+.sub>.intro{color:var(--muted); max-width:44em; margin-bottom:24px}
+
+.decisions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.dec{background:var(--raised); border:1px solid var(--border); border-radius:20px; padding:28px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.dec h4{font-family:var(--font-display); font-size:22px; line-height:1.2; margin:0}
+.dec dl{margin:0; display:flex; flex-direction:column; gap:10px}
+.dec dt{font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--cobalto)}
+.dec dd{margin:2px 0 0; font-size:16px}
+.num{font-weight:700; font-variant-numeric:tabular-nums}
+
+.results{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.res{background:var(--raised); border:1px solid var(--border); border-radius:20px; padding:28px; min-width:0}
+.res h4{font-family:var(--font-display); font-size:22px; line-height:1.2; margin:0 0 6px}
+.res .verdict{display:inline-block; margin-block:6px 18px; padding:5px 12px; border-radius:999px; font-size:14px; font-weight:700; background:var(--amarillo); color:var(--on-amarillo)}
+.bars{display:flex; flex-direction:column; gap:12px; margin-block:6px 18px}
+.bar-row{display:grid; grid-template-columns:96px minmax(0,1fr) 64px; gap:12px; align-items:center; font-variant-numeric:tabular-nums}
+.bar-row .name{font-size:15px; color:var(--muted)}
+.bar-row .track{height:28px; background:transparent}
+.bar-row .fill{height:100%; border-radius:6px; background:var(--ref)}
+.bar-row.focus .fill{background:var(--cobalto)}
+.bar-row .val{font-weight:700; font-size:16px; text-align:right}
+.bar-note{font-size:14px; color:var(--muted)}
+.res p.read{font-size:16px}
+.res p.read+p.read{margin-top:10px}
+
+.shots{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+.shot{margin:0; display:flex; flex-direction:column; gap:10px; min-width:0}
+.shot img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--border)}
+.shot figcaption{font-size:15px; color:var(--muted)}
+.shot figcaption b{color:var(--ink); margin-right:6px}
+.res.wide{grid-column:1 / -1}
+.res.wide .cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start}
+.res .bar-row.five{grid-template-columns:88px minmax(0,1fr) 64px}
+
+.limits{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px}
+.limit{border-left:4px solid var(--amarillo); padding:4px 0 4px 18px; font-size:16px}
+.lesson{margin-top:40px; padding:28px; border-radius:20px; background:var(--cobalto); color:var(--on-cobalto)}
+.lesson .label{color:var(--amarillo)}
+.lesson p{font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,32px); line-height:1.2; margin-top:8px; max-width:28em}
+
+.next{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.soon{background:var(--raised); border:1px solid var(--border); border-radius:20px; padding:28px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.soon h3{font-size:22px; line-height:1.2}
+.soon .tag{align-self:flex-start; font-size:13px; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--border); color:var(--ink)}
+
+.contact{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+footer{padding-block:36px 56px; border-top:1px solid var(--border); color:var(--muted); font-size:14px}
+
+@media (max-width: 860px){
+  .hero{grid-template-columns:minmax(0,1fr); gap:40px; padding-block:24px 56px}
+  .photo{left:12px; bottom:-28px; width:120px; height:120px}
+  .about{grid-template-columns:minmax(0,1fr); gap:28px}
+  .decisions,.results,.next{grid-template-columns:minmax(0,1fr)}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .res.wide .cols{grid-template-columns:minmax(0,1fr); gap:20px}
+  .case-card{padding:26px}
+  section{padding-block:48px}
+}
+@media (max-width: 480px){
+  .bar-row{grid-template-columns:72px minmax(0,1fr) 56px; gap:8px}
+  .dec,.res,.soon{padding:22px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio">Magalí Sánchez</a>
+    <nav aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#caso-01">Caso 01</a>
+      <a href="#proximos">Próximos casos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="inicio">
+    <div>
+      <div class="label">Analista de datos jr. · Experiencia del cliente</div>
+      <h1>Magalí Sánchez</h1>
+      <p class="lead">Analizo datos para entender qué le pasa al cliente y explico cada decisión con palabras simples. Vengo de la docencia y de atender un local de venta todos los días.</p>
+      <div class="chips" aria-label="Herramientas">
+        <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Excel avanzado</span><span class="chip">Estadística</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#caso-01">Ver el caso de Olist</a>
+        <a class="btn ghost" href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="facades">
+      <svg viewBox="0 0 480 288" role="img" aria-label="Fachadas de colores con ventanas en arco, inspiradas en las casas de La Boca">
+        <rect class="f-cobalto" x="0" y="88" width="96" height="212" rx="12"/>
+        <rect class="f-amarillo" x="96" y="32" width="96" height="268" rx="12"/>
+        <rect class="f-bermellon" x="192" y="120" width="96" height="180" rx="12"/>
+        <rect class="f-noche" x="288" y="56" width="96" height="244" rx="12"/>
+        <rect class="f-tint" x="384" y="0" width="96" height="300" rx="12"/>
+        <path class="f-ground" d="M32 160V128a16 16 0 0 1 32 0V160Z"/>
+        <path class="f-ground" d="M32 232V200a16 16 0 0 1 32 0V232Z"/>
+        <path class="f-ground" d="M128 104V72a16 16 0 0 1 32 0V104Z"/>
+        <path class="f-ground" d="M128 176V144a16 16 0 0 1 32 0V176Z"/>
+        <path class="f-ground" d="M128 248V216a16 16 0 0 1 32 0V248Z"/>
+        <path class="f-ground" d="M224 192V160a16 16 0 0 1 32 0V192Z"/>
+        <path class="f-ground" d="M224 264V232a16 16 0 0 1 32 0V264Z"/>
+        <path class="f-ground" d="M320 128V96a16 16 0 0 1 32 0V128Z"/>
+        <path class="f-ground" d="M320 200V168a16 16 0 0 1 32 0V200Z"/>
+        <path class="f-ground" d="M320 272V240a16 16 0 0 1 32 0V272Z"/>
+        <path class="f-win" d="M416 80V48a16 16 0 0 1 32 0V80Z"/>
+        <path class="f-win" d="M416 152V120a16 16 0 0 1 32 0V152Z"/>
+        <path class="f-win" d="M416 224V192a16 16 0 0 1 32 0V224Z"/>
+      </svg>
+      <img class="photo" src="img/foto-magali.jpg" width="150" height="150" alt="Magalí Sánchez sonriendo">
+
+    </div>
+  </div>
+</div>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Sobre mí</div>
+      <h2>Una persona que decide con criterio y cuenta por qué.</h2>
+    </div>
+    <div class="about">
+      <div>
+        <p>Soy docente de Tecnología en el C.F.P. N°2 y estudio la Licenciatura en Ciencia de Datos en la UBA. Antes fui encargada de locales de venta: sé cómo suena un cliente conforme y cómo suena uno que no lo está.</p>
+        <p>Lo que más me interesa de los datos es el momento en que un número parece claro y hay que decidir qué cuenta realmente.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Hoy</b><span>Docente de Tecnología (C.F.P. N°2, GCBA)</span></li>
+        <li><b>Estudio</b><span>Licenciatura en Ciencia de Datos, UBA</span></li>
+        <li><b>Herramientas</b><span>SQL (MySQL), Python, Excel avanzado, Power BI con DAX, estadística descriptiva e inferencial</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="caso-01">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Caso 01</div>
+      <h2>Qué pasó con la satisfacción de los clientes de Olist</h2>
+      <p>Proyecto final del trayecto, trabajado en conjunto con una alumna. Partimos de una pregunta del área de Atención al Cliente y terminamos escribiendo cada decisión sobre los datos.</p>
+    </div>
+
+    <div class="case-card">
+      <div class="label">Proyecto final · 2026</div>
+      <h3>Satisfacción del cliente en Olist: evolución temporal y patrones de valoración</h3>
+      <p>Olist es un marketplace de Brasil. Tiene puntajes y comentarios de sus clientes, pero no los analiza de manera sistemática. Quisimos saber cómo evolucionó la satisfacción entre 2016 y 2018 y qué categorías de productos generan más quejas.</p>
+      <div class="actions"><a class="btn yellow" href="documentacion.html">Ver la documentación del proyecto <span aria-hidden="true">→</span></a></div>
+      <div class="meta">
+        <div><b>Datos</b><span>Dataset público de Olist, 8 tablas. La de reseñas tiene 99.224 registros.</span></div>
+        <div><b>Herramientas</b><span>MySQL, Power BI (DAX), prueba Z y t de Welch</span></div>
+        <div><b>Mi parte</b><span>Base de datos y carga de datos en SQL, modelo y medidas en Power BI</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Las decisiones que hubo que tomar</h3>
+      <p class="intro">Antes de calcular ningún promedio había que definir qué cuenta como una valoración. Cada situación apareció en los datos y la resolvimos dejando escrito el porqué.</p>
+      <div class="decisions">
+        <article class="dec">
+          <h4>1. Reseñas de órdenes que no llegaron</h4>
+          <dl>
+            <div><dt>Qué encontramos</dt><dd>De <span class="num">99.224</span> reseñas, <span class="num">2.863</span> (2,89 %) eran de órdenes canceladas o sin entregar.</dd></div>
+            <div><dt>Qué decidimos</dt><dd>Trabajar solo con órdenes entregadas: <span class="num">96.361</span> reseñas. El filtro vive en la vista de SQL, sin borrar nada de las tablas originales.</dd></div>
+          </dl>
+        </article>
+        <article class="dec">
+          <h4>2. Un mismo review_id en varias órdenes</h4>
+          <dl>
+            <div><dt>Qué encontramos</dt><dd><span class="num">698</span> identificadores repetidos ocupaban <span class="num">1.412</span> filas. Comparamos todas las columnas: lo único que cambiaba era el order_id, y las órdenes eran del mismo cliente.</dd></div>
+            <div><dt>Qué decidimos</dt><dd>No eran duplicados. Era una reseña para varias compras. La contamos una sola vez y, si las compras tenían fechas distintas (<span class="num">7</span> casos), la ubicamos en la primera. Quedaron <span class="num">95.647</span> valoraciones independientes.</dd></div>
+          </dl>
+        </article>
+        <article class="dec">
+          <h4>3. Una orden con más de una reseña</h4>
+          <dl>
+            <div><dt>Qué encontramos</dt><dd><span class="num">381</span> órdenes tenían reseñas distintas, cada una con su propio id.</dd></div>
+            <div><dt>Qué decidimos</dt><dd>Cada id es una valoración independiente. Para el análisis por categoría, solo excluimos las órdenes con productos de varias categorías o sin categoría: <span class="num">10</span> registros, porque no hay forma de saber a cuál corresponde el puntaje.</dd></div>
+          </dl>
+        </article>
+        <article class="dec">
+          <h4>4. Un año sin datos para comparar</h4>
+          <dl>
+            <div><dt>Qué encontramos</dt><dd>2016 tiene muy pocas órdenes, casi todas de octubre. Y 2018 no está completo.</dd></div>
+            <div><dt>Qué decidimos</dt><dd>Comparar el mismo período de cada año: enero a agosto de 2017 contra enero a agosto de 2018.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Qué encontramos</h3>
+      <p class="intro">Cada hipótesis se contrastó con una prueba estadística y se evaluó también si la diferencia importaba en la práctica.</p>
+      <div class="results">
+        <article class="res">
+          <h4>¿Mejoró la satisfacción en 2018?</h4>
+          <span class="verdict">No. Empeoró.</span>
+          <div class="bars" role="img" aria-label="Valoraciones negativas: 10,6 % en enero a agosto de 2017 y 13,3 % en enero a agosto de 2018">
+            <div class="bar-row"><span class="name">Ene–ago 2017</span><div class="track"><div class="fill" style="width:66%"></div></div><span class="val">10,6 %</span></div>
+            <div class="bar-row focus"><span class="name">Ene–ago 2018</span><div class="track"><div class="fill" style="width:83%"></div></div><span class="val">13,3 %</span></div>
+          </div>
+          <p class="bar-note">Porcentaje de valoraciones negativas (1 y 2 estrellas). Escala desde cero.</p>
+          <p class="read" style="margin-top:16px">La puntuación promedio bajó de <span class="num">4,23</span> a <span class="num">4,14</span>. Las dos diferencias son estadísticamente significativas (prueba Z con Z = 10,34 para las negativas y t de Welch para el promedio), pero solo el aumento de las negativas supera el umbral de importancia práctica: es el cambio que más pesa. Febrero y marzo de 2018, y noviembre de 2017, son los meses que más se deterioraron.</p>
+        </article>
+        <article class="res">
+          <h4>¿Electrónica y tecnología genera más quejas?</h4>
+          <span class="verdict">Sí, con matices.</span>
+          <div class="bars" role="img" aria-label="Valoraciones negativas: 13,8 % en electrónica y tecnología y 12,2 % en el resto de las categorías">
+            <div class="bar-row focus"><span class="name">Electrónica y tecnología</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="val">13,8 %</span></div>
+            <div class="bar-row"><span class="name">Resto</span><div class="track"><div class="fill" style="width:76%"></div></div><span class="val">12,2 %</span></div>
+          </div>
+          <p class="bar-note">Porcentaje de valoraciones negativas. <span class="num">2.042</span> de <span class="num">14.785</span> contra <span class="num">9.606</span> de <span class="num">78.530</span>. Escala desde cero.</p>
+          <p class="read" style="margin-top:16px">La diferencia es de <span class="num">1,6</span> puntos porcentuales y cumple los criterios de significancia y de importancia práctica. Dentro de tecnología, audio se destaca. Fuera de tecnología, la categoría con más negativas es muebles de oficina (moveis_escritorio).</p>
+        </article>
+        <article class="res wide">
+          <h4>¿Cómo responden los clientes?</h4>
+          <span class="verdict">Los que puntúan bajo explican más.</span>
+          <div class="cols">
+            <div>
+              <div class="bars" role="img" aria-label="Porcentaje de reseñas con comentario según la puntuación: 1 estrella 77,5 %, 2 estrellas 67,8 %, 3 estrellas 43,4 %, 4 estrellas 31,2 %, 5 estrellas 35,9 %">
+                <div class="bar-row five focus"><span class="name">1 estrella</span><div class="track"><div class="fill" style="width:77.5%"></div></div><span class="val">77,5 %</span></div>
+                <div class="bar-row five focus"><span class="name">2 estrellas</span><div class="track"><div class="fill" style="width:67.8%"></div></div><span class="val">67,8 %</span></div>
+                <div class="bar-row five focus"><span class="name">3 estrellas</span><div class="track"><div class="fill" style="width:43.4%"></div></div><span class="val">43,4 %</span></div>
+                <div class="bar-row five focus"><span class="name">4 estrellas</span><div class="track"><div class="fill" style="width:31.2%"></div></div><span class="val">31,2 %</span></div>
+                <div class="bar-row five focus"><span class="name">5 estrellas</span><div class="track"><div class="fill" style="width:35.9%"></div></div><span class="val">35,9 %</span></div>
+              </div>
+              <p class="bar-note">Porcentaje de reseñas que incluyen un comentario escrito, según la puntuación. Escala de 0 a 100 %.</p>
+            </div>
+            <div>
+              <p class="read">La solicitud de la reseña llega una mediana de <span class="num">10,5</span> días después de la compra, y los clientes responden una mediana de <span class="num">1,7</span> días después de recibirla.</p>
+              <p class="read">En total, <span class="num">40,6 %</span> de las reseñas trae comentario. Los comentarios son material para un análisis cualitativo futuro, pero no representan por igual a todos los niveles de satisfacción.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>El tablero</h3>
+      <p class="intro">Armé el modelo en Power BI con una tabla de medidas, un calendario y 19 medidas DAX. El tablero tiene una página de inicio y una por cada pregunta.</p>
+      <div class="shots">
+        <figure class="shot"><img src="img/tablero-inicio.png" width="869" height="487" alt="Página de inicio del tablero: tres preguntas con puntuación promedio 4,16, 12,8 % de valoraciones negativas y 40,6 % de reseñas con comentario"><figcaption><b>Inicio</b> Tres preguntas para empezar.</figcaption></figure>
+        <figure class="shot"><img src="img/tablero-mejoramos.png" width="870" height="486" alt="Página ¿Mejoramos?: puntuación promedio y porcentaje de negativas por mes, distribución por año y comparación de enero a agosto de 2017 y 2018"><figcaption><b>¿Mejoramos?</b> Evolución mensual y primera hipótesis.</figcaption></figure>
+        <figure class="shot"><img src="img/tablero-categorias.png" width="869" height="488" alt="Página de categorías: ranking de porcentaje de negativas por categoría, comparación de electrónica y tecnología contra el resto y matriz por semestre"><figcaption><b>Categorías</b> Ranking, segunda hipótesis y matriz por semestre.</figcaption></figure>
+        <figure class="shot"><img src="img/tablero-resenas.png" width="869" height="489" alt="Página de reseñas: días hasta la respuesta y porcentaje de reseñas con comentario según la puntuación"><figcaption><b>Reseñas</b> Cuánto tardan en responder y quiénes comentan.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Límites del análisis</h3>
+      <div class="limits">
+        <p class="limit">El estudio es descriptivo y comparativo. Muestra diferencias, no sus causas.</p>
+        <p class="limit">Hay momentos puntuales de insatisfacción, pero no alcanza para afirmar un patrón estacional que se repita.</p>
+        <p class="limit">El segundo semestre de 2018 está incompleto y no se hicieron pruebas para cada comparación semestral.</p>
+      </div>
+      <div class="lesson">
+        <div class="label">Lo que me llevo</div>
+        <p>Antes de calcular un promedio, definí qué cuenta como una valoración.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <p class="bar-note">Fuente de todas las cifras: informe y presentación del proyecto final (análisis exploratorio y contrastación de hipótesis), Olist 2016–2018. El paso a paso está en la <a href="documentacion.html">documentación del proyecto</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proximos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Próximos casos</div>
+      <h2>Lo que viene</h2>
+    </div>
+    <div class="next">
+      <article class="soon">
+        <span class="tag">En preparación</span>
+        <h3>Diagnóstico de datos en un centro de formación</h3>
+        <p class="muted">Un proyecto con datos reales de un centro, trabajado con la información anonimizada.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Contacto</div>
+      <h2>¿Buscás una analista de datos junior? Escribime.</h2>
+    </div>
+    <div class="contact">
+      <a class="btn primary" href="https://www.linkedin.com/in/magali-sanchez-574544361/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="cv/Magali_Sanchez_CV.pdf" target="_blank" rel="noopener">Ver mi CV (PDF)</a>
+      <a class="btn ghost" href="mailto:sanchez.magali.1993@gmail.com">sanchez.magali.1993@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>Magalí Sánchez · Portfolio de datos</footer>
+</div>
